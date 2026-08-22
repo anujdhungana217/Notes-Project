@@ -16,6 +16,12 @@ const App = () => {
     setTitle("");
     setDetails("");
   };
+
+  const deleteNote = (index) => {
+    const newNote = [...Notes];
+    newNote.splice(index, 1);
+    setNotes(newNote);
+  }
   return (
     <div className="bg-black text-white gap-4 lg:flex  p-10 h-screen">
       <form
@@ -56,7 +62,7 @@ const App = () => {
             return (
               <div
                 key={index}
-                className=" relative h-52 w-40 p-4 text-black rounded-xl bg-cover bg-[url(https://www.nicepng.com/png/detail/67-679001_notes-document-notepad-office-reminder-sticky-note-paper.png)]"
+                className="flex justify-between item-start relative h-52 w-40 p-4 text-black flex-col rounded-xl bg-cover bg-[url(https://www.nicepng.com/png/detail/67-679001_notes-document-notepad-office-reminder-sticky-note-paper.png)]"
               >
                 <h3 className="mt-5 leading-tight text-lg font-extrabold">
                   {ilem.title}
@@ -64,6 +70,7 @@ const App = () => {
                 <p className="text-medium mt-5 leading-tight text-gray-700">
                   {ilem.Details}
                 </p>
+                <button onClick={() => deleteNote(index)} className="bg-red-600 rounded text-xs font-bold cursor-pointer active:scale-75 text-white ml-3 mb-1 py-1 ">Delete</button>
               </div>
             );
           })}
